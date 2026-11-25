@@ -1,11 +1,16 @@
-import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useRef, useState } from "react";
 import ErrorList from "../../../../components/Errors/ErrorList/ErrorList";
 import ErrorMessage from "../../../../components/Errors/ErrorMessage/ErrorMessage";
 import LoadingSpinner from "../../../../components/LoadingSpinner/LoadingSpinner";
+import { isUserAdmin } from "../../api/isUserAdmin";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router";
 
 function LoginForm() {
   const navigate = useNavigate();
+
+  const formRef = useRef(null);
+
   const [validationErrors, setValidationErrors] = useState([]);
   const [requestError, setRequestError] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -31,20 +36,34 @@ function LoginForm() {
         body: JSON.stringify(formProps),
       });
 
+      const data = await response.json();
+
       if (!response.ok) {
         // Set error messages
-        const data = await response.json();
 
         if (response.status === 400) {
           setValidationErrors(data.error.errors.map((error) => error.msg));
         } else if (response.status === 401) {
           setValidationErrors([data.error.message]);
         } else {
-          console.log("Network error");
+          setRequestError(true);
         }
       } else {
         // Successful login request
-        navigate("/", { replace: true });
+
+        // Determine if user is an admin
+        if ((await isUserAdmin(data.data.accessToken)) === true) {
+          //Initialize user auth
+
+          navigate("/");
+        } else {
+          // Reset Login Form
+          formRef.current.reset();
+          formRef.current.elements[0].focus();
+
+          // Inform user they are not an admin
+          toast.error("Admin access required.");
+        }
       }
     } catch (error) {
       console.error(error);
@@ -59,7 +78,7 @@ function LoginForm() {
       {requestError && <ErrorMessage />}
       {validationErrors.length > 0 && <ErrorList errors={validationErrors} />}
 
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} ref={formRef}>
         <label htmlFor="email">Username: </label>
         <input name="email" type="email" autoComplete="email" />
 
