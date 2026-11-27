@@ -3,7 +3,7 @@ function ErrorMessage({ onClick }) {
     <>
       <p>Something went wrong. Please try again.</p>
 
-      {onClick && <button onClick={onclick}>Retry</button>}
+      {onClick && <button onClick={onClick}>Retry</button>}
     </>
   );
 }
