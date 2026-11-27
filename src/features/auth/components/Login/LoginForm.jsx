@@ -9,7 +9,7 @@ import { toast } from "react-toastify";
 function LoginForm() {
   const navigate = useNavigate();
 
-  const { setUser, loginUser } = useContext(AuthContext);
+  const { loginUser, logoutUser } = useContext(AuthContext);
 
   const [validationErrors, setValidationErrors] = useState([]);
   const [requestError, setRequestError] = useState(false);
@@ -37,7 +37,7 @@ function LoginForm() {
       if (user.isAdmin) {
         navigate("/", { replace: true });
       } else {
-        setUser(null);
+        await logoutUser();
 
         // Inform user they are not an admin
         toast.error("Admin access required.");
@@ -47,7 +47,8 @@ function LoginForm() {
         formRef.current.elements[0].focus();
       }
     } catch (error) {
-      console.log(error);
+      console.error(error);
+
       // Validation error check
       if (error?.errors) {
         setValidationErrors(error.errors);

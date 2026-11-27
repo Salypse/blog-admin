@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { login } from "../features/auth/api/login";
 import { getUserData } from "../features/auth/api/getUserData";
+import { logout } from "../features/auth/api/logout";
 
 export function useAuth() {
   const [user, setUser] = useState(null);
@@ -15,5 +16,10 @@ export function useAuth() {
     return userData;
   };
 
-  return { user, setUser, loginUser };
+  const logoutUser = async () => {
+    await logout();
+    setUser(null);
+  };
+
+  return { user, setUser, loginUser, logoutUser };
 }

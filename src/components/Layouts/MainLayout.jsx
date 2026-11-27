@@ -3,10 +3,10 @@ import { useAuth } from "../../hooks/useAuth";
 import { AuthContext } from "./AuthContext";
 
 function MainLayout() {
-  const { user, setUser, loginUser } = useAuth();
+  const { user, setUser, loginUser, logoutUser } = useAuth();
 
   return (
-    <AuthContext value={{ user, setUser, loginUser }}>
+    <AuthContext value={{ user, setUser, loginUser, logoutUser }}>
       <Outlet />
     </AuthContext>
   );
