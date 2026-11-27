@@ -3,9 +3,13 @@ import ErrorList from "../../../../components/Errors/ErrorList/ErrorList";
 import ErrorMessage from "../../../../components/Errors/ErrorMessage/ErrorMessage";
 import LoadingSpinner from "../../../../components/LoadingSpinner/LoadingSpinner";
 import { AuthContext } from "../../../../components/Layouts/AuthContext";
+import { useNavigate } from "react-router";
+import { toast } from "react-toastify";
 
 function LoginForm() {
-  const { loginUser } = useContext(AuthContext);
+  const navigate = useNavigate();
+
+  const { setUser, loginUser } = useContext(AuthContext);
 
   const [validationErrors, setValidationErrors] = useState([]);
   const [requestError, setRequestError] = useState(false);
@@ -27,10 +31,23 @@ function LoginForm() {
     try {
       setIsLoading(true);
 
-      await loginUser(formProps);
+      const user = await loginUser(formProps);
 
       // Check if user.isAdmin
+      if (user.isAdmin) {
+        navigate("/", { replace: true });
+      } else {
+        setUser(null);
+
+        // Inform user they are not an admin
+        toast.error("Admin access required.");
+
+        // Reset login form
+        formRef.current.reset();
+        formRef.current.elements[0].focus();
+      }
     } catch (error) {
+      console.log(error);
       // Validation error check
       if (error?.errors) {
         setValidationErrors(error.errors);
