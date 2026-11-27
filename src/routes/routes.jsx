@@ -1,3 +1,4 @@
+import MainLayout from "../components/Layouts/MainLayout";
 import Login from "../features/auth/pages/Login";
 import App from "../pages/App";
 import NotFound from "../pages/NotFound";
@@ -5,6 +6,7 @@ import NotFound from "../pages/NotFound";
 const routes = [
   {
     path: "/",
+    element: <MainLayout />,
     children: [
       { index: true, element: <App /> },
       { path: "login", element: <Login /> },

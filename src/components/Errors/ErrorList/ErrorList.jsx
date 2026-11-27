@@ -3,7 +3,7 @@ function ErrorList({ errors }) {
     <ul>
       {errors.map((error, index) => (
         <li key={index}>
-          <p>{error}</p>
+          <p>{error.msg || error.message}</p>
         </li>
       ))}
     </ul>

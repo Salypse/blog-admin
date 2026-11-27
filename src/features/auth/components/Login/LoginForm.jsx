@@ -1,19 +1,17 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useContext } from "react";
 import ErrorList from "../../../../components/Errors/ErrorList/ErrorList";
 import ErrorMessage from "../../../../components/Errors/ErrorMessage/ErrorMessage";
 import LoadingSpinner from "../../../../components/LoadingSpinner/LoadingSpinner";
-import { isUserAdmin } from "../../api/isUserAdmin";
-import { toast } from "react-toastify";
-import { useNavigate } from "react-router";
+import { AuthContext } from "../../../../components/Layouts/AuthContext";
 
 function LoginForm() {
-  const navigate = useNavigate();
-
-  const formRef = useRef(null);
+  const { loginUser } = useContext(AuthContext);
 
   const [validationErrors, setValidationErrors] = useState([]);
   const [requestError, setRequestError] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+
+  const formRef = useRef(null);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -29,45 +27,16 @@ function LoginForm() {
     try {
       setIsLoading(true);
 
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/auth/login`, {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formProps),
-      });
+      await loginUser(formProps);
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        // Set error messages
-
-        if (response.status === 400) {
-          setValidationErrors(data.error.errors.map((error) => error.msg));
-        } else if (response.status === 401) {
-          setValidationErrors([data.error.message]);
-        } else {
-          setRequestError(true);
-        }
-      } else {
-        // Successful login request
-
-        // Determine if user is an admin
-        if ((await isUserAdmin(data.data.accessToken)) === true) {
-          //Initialize user auth
-
-          navigate("/");
-        } else {
-          // Reset Login Form
-          formRef.current.reset();
-          formRef.current.elements[0].focus();
-
-          // Inform user they are not an admin
-          toast.error("Admin access required.");
-        }
-      }
+      // Check if user.isAdmin
     } catch (error) {
-      console.error(error);
-      setRequestError(true);
+      // Validation error check
+      if (error?.errors) {
+        setValidationErrors(error.errors);
+      } else {
+        setRequestError(true);
+      }
     } finally {
       setIsLoading(false);
     }
@@ -79,7 +48,7 @@ function LoginForm() {
       {validationErrors.length > 0 && <ErrorList errors={validationErrors} />}
 
       <form onSubmit={handleSubmit} ref={formRef}>
-        <label htmlFor="email">Username: </label>
+        <label htmlFor="email">Email: </label>
         <input name="email" type="email" autoComplete="email" />
 
         <label htmlFor="password">Password: </label>
