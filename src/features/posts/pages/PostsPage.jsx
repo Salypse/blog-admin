@@ -1,0 +1,58 @@
+import { useContext, useEffect, useState, useCallback } from "react";
+import { getPosts } from "../api/getPosts";
+import { AuthContext } from "../../../components/Layouts/AuthContext";
+
+import LoadingSpinner from "../../../components/LoadingSpinner/LoadingSpinner";
+import ErrorMessage from "../../../components/Errors/ErrorMessage/ErrorMessage";
+
+function PostsPage() {
+  const { accessToken, setAccessToken } = useContext(AuthContext);
+
+  const [posts, setPosts] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [requestError, setRequestError] = useState(false);
+
+  const getAllPosts = useCallback(async () => {
+    setIsLoading(true);
+    setRequestError(false);
+
+    try {
+      const allPosts = await getPosts(accessToken, setAccessToken);
+
+      setPosts(allPosts);
+    } catch (error) {
+      console.error(`Posts could not be retrieved: ${error.message}`);
+      setRequestError(true);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [accessToken, setAccessToken]);
+
+  useEffect(() => {
+    const initialize = async () => {
+      getAllPosts();
+    };
+
+    initialize();
+  }, [getAllPosts]);
+
+  return (
+    <>
+      {isLoading ? (
+        <LoadingSpinner />
+      ) : requestError ? (
+        <ErrorMessage onClick={getAllPosts} />
+      ) : (
+        <ul>
+          {posts.map((post) => (
+            <li>
+              <p>{post.header}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
+export default PostsPage;

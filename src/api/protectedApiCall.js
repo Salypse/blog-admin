@@ -1,6 +1,6 @@
 import { refreshAccessToken } from "../features/auth/api/refreshAccessToken";
 
-export async function protectedApiCall(url, options, context) {
+export async function protectedApiCall(url, options, setAccessToken) {
   let newAccessToken;
 
   // Call url with given options
@@ -18,11 +18,11 @@ export async function protectedApiCall(url, options, context) {
           // Try to get new accessToken
           newAccessToken = await refreshAccessToken();
 
-          context.setAccessToken(newAccessToken);
+          setAccessToken(newAccessToken);
         } catch (error) {
           if (error.status === 401) {
             // Refresh token invalid or expired
-            context.setAccessToken(null);
+            setAccessToken(null);
             window.location.href = "/login";
             return;
           } else {
@@ -53,7 +53,7 @@ export async function protectedApiCall(url, options, context) {
         }
       } else {
         // Unauthorized/Invalid token error
-        context.setAccessToken(null);
+        setAccessToken(null);
         window.location.href = "/login";
         return;
       }

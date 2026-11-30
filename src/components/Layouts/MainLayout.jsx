@@ -5,12 +5,31 @@ import LoadingSpinner from "../LoadingSpinner/LoadingSpinner";
 import ErrorMessage from "../Errors/ErrorMessage/ErrorMessage";
 
 function MainLayout() {
-  const { user, setUser, authStatus, setAuthStatus, loginUser, logoutUser, initializeAuth } =
-    useAuth();
+  const {
+    user,
+    setUser,
+    authStatus,
+    setAuthStatus,
+    accessToken,
+    setAccessToken,
+    loginUser,
+    logoutUser,
+    initializeAuth,
+  } = useAuth();
 
   return (
     <AuthContext
-      value={{ user, setUser, authStatus, setAuthStatus, loginUser, logoutUser, initializeAuth }}
+      value={{
+        user,
+        setUser,
+        authStatus,
+        setAuthStatus,
+        accessToken,
+        setAccessToken,
+        loginUser,
+        logoutUser,
+        initializeAuth,
+      }}
     >
       <main>
         {authStatus === "loading" ? (

@@ -9,6 +9,7 @@ export function useAuth() {
   const navigate = useNavigate();
 
   const [user, setUser] = useState(null);
+  const [accessToken, setAccessToken] = useState(null);
   const [authStatus, setAuthStatus] = useState("loading");
 
   const initializeAuth = useCallback(async () => {
@@ -21,6 +22,7 @@ export function useAuth() {
       // Validate user is an admin
       if (user.isAdmin) {
         setUser(user);
+        setAccessToken(accessToken);
         setAuthStatus("authenticated");
       } else {
         setAuthStatus("unauthenticated");
@@ -33,6 +35,7 @@ export function useAuth() {
 
       if (error.status === 401) {
         setUser(null);
+        setAccessToken(null);
         setAuthStatus("unauthenticated");
 
         navigate("/login");
@@ -56,6 +59,7 @@ export function useAuth() {
     // Get user data with access token
     const userData = await getUserData(accessToken);
 
+    setAccessToken(accessToken);
     setUser(userData);
     return userData;
   };
@@ -63,7 +67,18 @@ export function useAuth() {
   const logoutUser = async () => {
     await logout();
     setUser(null);
+    setAccessToken(null);
   };
 
-  return { user, setUser, authStatus, setAuthStatus, loginUser, logoutUser, initializeAuth };
+  return {
+    user,
+    setUser,
+    authStatus,
+    setAuthStatus,
+    accessToken,
+    setAccessToken,
+    loginUser,
+    logoutUser,
+    initializeAuth,
+  };
 }
