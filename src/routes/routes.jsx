@@ -1,3 +1,4 @@
+import AuthenticatedLayout from "../components/Layouts/AuthenticatedLayout";
 import MainLayout from "../components/Layouts/MainLayout";
 import Login from "../features/auth/pages/Login";
 import App from "../pages/App";
@@ -8,7 +9,7 @@ const routes = [
     path: "/",
     element: <MainLayout />,
     children: [
-      { index: true, element: <App /> },
+      { element: <AuthenticatedLayout />, children: [{ index: true, element: <App /> }] },
       { path: "login", element: <Login /> },
       { path: "*", element: <NotFound /> },
     ],
