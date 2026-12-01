@@ -4,6 +4,7 @@ import { AuthContext } from "../../../components/Layouts/AuthContext";
 
 import LoadingSpinner from "../../../components/LoadingSpinner/LoadingSpinner";
 import ErrorMessage from "../../../components/Errors/ErrorMessage/ErrorMessage";
+import PostList from "../components/PostList";
 
 function PostsPage() {
   const { accessToken, setAccessToken } = useContext(AuthContext);
@@ -43,13 +44,7 @@ function PostsPage() {
       ) : requestError ? (
         <ErrorMessage onClick={getAllPosts} />
       ) : (
-        <ul>
-          {posts.map((post) => (
-            <li>
-              <p>{post.header}</p>
-            </li>
-          ))}
-        </ul>
+        <PostList posts={posts} />
       )}
     </>
   );
