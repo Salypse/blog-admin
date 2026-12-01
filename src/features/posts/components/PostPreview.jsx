@@ -1,4 +1,14 @@
+import { toast } from "react-toastify";
+import { useContext, useState } from "react";
+import { AuthContext } from "../../../components/Layouts/AuthContext";
+import { togglePublishedPost } from "../api/togglePublishedPost";
+import LoadingSpinner from "../../../components/LoadingSpinner/LoadingSpinner";
+
 function PostPreview({ post }) {
+  const { accessToken, setAccessToken } = useContext(AuthContext);
+  const [isPublished, setIsPublished] = useState(post.isPublished);
+  const [isLoading, setIsLoading] = useState(false);
+
   const postDate = new Date(post.createdAt);
   const formattedDate = Intl.DateTimeFormat("en-US", {
     month: "long",
@@ -9,6 +19,21 @@ function PostPreview({ post }) {
 
   const formattedBody = post.body.length >= 150 ? post.body.slice(0, 150) + "..." : post.body;
 
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setIsLoading(true);
+
+    try {
+      await togglePublishedPost(post.id, accessToken, setAccessToken);
+      setIsPublished((prev) => (prev === true ? false : true));
+    } catch (error) {
+      toast.error("Could not update post");
+      console.error(error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <>
       <h2>{post.header}</h2>
@@ -16,6 +41,9 @@ function PostPreview({ post }) {
       <p>{formattedBody}</p>
       <p>Posted By: {post.author.username}</p>
       <time>{formattedDate}</time>
+      <button onClick={handleSubmit} disabled={isLoading}>
+        {isLoading ? <LoadingSpinner size="small" /> : isPublished ? "Published" : "Not Published"}
+      </button>
     </>
   );
 }
