@@ -1,3 +1,5 @@
+import PostPreview from "./PostPreview";
+
 function PostList({ posts }) {
   return (
     <>
@@ -5,7 +7,7 @@ function PostList({ posts }) {
         <ul>
           {posts.map((post) => (
             <li key={post.id}>
-              <p>{post.header}</p>
+              <PostPreview post={post} />
             </li>
           ))}
         </ul>

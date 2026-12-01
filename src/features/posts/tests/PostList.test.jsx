@@ -8,9 +8,27 @@ describe("PostList tests", () => {
     render(
       <PostList
         posts={[
-          { id: 1, header: "Test header 1", body: "Test body 1" },
-          { id: 2, header: "Test header 2", body: "Test body 2" },
-          { id: 3, header: "Test header 3", body: "Test body 3" },
+          {
+            id: 1,
+            header: "Test header 1",
+            body: "Test body 1",
+            author: { username: "Brandon" },
+            createdAt: "2026-11-30T17:35:32.072Z",
+          },
+          {
+            id: 2,
+            header: "Test header 2",
+            body: "Test body 2",
+            author: { username: "Brandon" },
+            createdAt: "2026-11-30T17:35:32.072Z",
+          },
+          {
+            id: 3,
+            header: "Test header 3",
+            body: "Test body 3",
+            author: { username: "Brandon" },
+            createdAt: "2026-11-30T17:35:32.072Z",
+          },
         ]}
       />,
     );
