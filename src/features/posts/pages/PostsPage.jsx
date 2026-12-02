@@ -5,6 +5,7 @@ import { AuthContext } from "../../../components/Layouts/AuthContext";
 import LoadingSpinner from "../../../components/LoadingSpinner/LoadingSpinner";
 import ErrorMessage from "../../../components/Errors/ErrorMessage/ErrorMessage";
 import PostList from "../components/PostList";
+import { Link } from "react-router";
 
 function PostsPage() {
   const { accessToken, setAccessToken } = useContext(AuthContext);
@@ -44,7 +45,11 @@ function PostsPage() {
       ) : requestError ? (
         <ErrorMessage onClick={getAllPosts} />
       ) : (
-        <PostList posts={posts} setPosts={setPosts} />
+        <>
+          <h1>Posts</h1>
+          <Link to={"/posts/new"}>New Post +</Link>
+          <PostList posts={posts} setPosts={setPosts} />
+        </>
       )}
     </>
   );
