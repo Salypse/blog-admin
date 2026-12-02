@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { AuthContext } from "../Layouts/AuthContext";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 function Navbar() {
   const navigate = useNavigate();
@@ -9,7 +9,9 @@ function Navbar() {
 
   return (
     <nav>
-      <strong>Blog</strong>
+      <Link to={"/"}>
+        <strong>Blog</strong>
+      </Link>
 
       <div id="user-info">
         <p>{user.username}</p>
