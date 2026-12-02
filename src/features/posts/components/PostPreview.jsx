@@ -4,7 +4,7 @@ import { AuthContext } from "../../../components/Layouts/AuthContext";
 import { togglePublishedPost } from "../api/togglePublishedPost";
 import LoadingSpinner from "../../../components/LoadingSpinner/LoadingSpinner";
 
-function PostPreview({ post }) {
+function PostPreview({ post, setSelectedPost }) {
   const { accessToken, setAccessToken } = useContext(AuthContext);
   const [isPublished, setIsPublished] = useState(post.isPublished);
   const [isLoading, setIsLoading] = useState(false);
@@ -44,6 +44,7 @@ function PostPreview({ post }) {
       <button onClick={handleSubmit} disabled={isLoading}>
         {isLoading ? <LoadingSpinner size="small" /> : isPublished ? "Published" : "Not Published"}
       </button>
+      <button onClick={() => setSelectedPost(post.id)}>Delete</button>
     </>
   );
 }

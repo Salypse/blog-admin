@@ -44,7 +44,7 @@ function PostsPage() {
       ) : requestError ? (
         <ErrorMessage onClick={getAllPosts} />
       ) : (
-        <PostList posts={posts} />
+        <PostList posts={posts} setPosts={setPosts} />
       )}
     </>
   );
