@@ -4,12 +4,13 @@ import { getPostData } from "../api/getPostData";
 import { AuthContext } from "../../../components/Layouts/AuthContext";
 import ErrorMessage from "../../../components/Errors/ErrorMessage/ErrorMessage";
 import LoadingSpinner from "../../../components/LoadingSpinner/LoadingSpinner";
+import PostDetails from "../components/PostDetails";
 
 function PostDetailsPage() {
   const { id } = useParams();
 
   const [post, setPost] = useState({});
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [requestError, setRequestError] = useState(false);
 
   const { accessToken, setAccessToken } = useContext(AuthContext);
@@ -45,7 +46,9 @@ function PostDetailsPage() {
       ) : requestError ? (
         <ErrorMessage onClick={setPostData} />
       ) : (
-        <h1>{post.header}</h1>
+        <>
+          <PostDetails post={post} />
+        </>
       )}
     </>
   );
