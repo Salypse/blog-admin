@@ -11,6 +11,12 @@ export default function Modal({ openBtn, onClose, children }) {
     dialogRef.current.close();
   };
 
+  const handleOutsideClick = (event) => {
+    if (event.target === dialogRef.current) {
+      closeModal();
+    }
+  };
+
   useEffect(() => {
     if (dialogRef.current) {
       dialogRef.current.showModal();
@@ -20,7 +26,7 @@ export default function Modal({ openBtn, onClose, children }) {
   return (
     <>
       {openBtn && <button onClick={() => openModal()}>Open Modal</button>}
-      <dialog ref={dialogRef} onClose={onClose}>
+      <dialog ref={dialogRef} onClose={onClose} onClick={handleOutsideClick}>
         <button
           onClick={() => {
             closeModal();
