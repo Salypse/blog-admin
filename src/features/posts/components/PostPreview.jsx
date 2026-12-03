@@ -3,6 +3,7 @@ import { useContext, useState } from "react";
 import { AuthContext } from "../../../components/Layouts/AuthContext";
 import { togglePublishedPost } from "../api/togglePublishedPost";
 import LoadingSpinner from "../../../components/LoadingSpinner/LoadingSpinner";
+import { Link } from "react-router";
 
 function PostPreview({ post, setSelectedPost }) {
   const { accessToken, setAccessToken } = useContext(AuthContext);
@@ -48,6 +49,7 @@ function PostPreview({ post, setSelectedPost }) {
         {isLoading ? <LoadingSpinner size="small" /> : isPublished ? "Published" : "Not Published"}
       </button>
       <button onClick={() => setSelectedPost(post.id)}>Delete</button>
+      <Link to={`/posts/${post.id}`}>View Post</Link>
     </>
   );
 }

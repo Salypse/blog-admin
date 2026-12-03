@@ -3,6 +3,7 @@ import MainLayout from "../components/Layouts/MainLayout";
 import Login from "../features/auth/pages/Login";
 import PostsPage from "../features/posts/pages/PostsPage";
 import NewPostPage from "../features/posts/pages/NewPostPage";
+import PostDetailsPage from "../features/posts/pages/PostDetailsPage";
 import NotFound from "../pages/NotFound";
 
 const routes = [
@@ -15,6 +16,7 @@ const routes = [
         children: [
           { index: true, element: <PostsPage /> },
           { path: "/posts/new", element: <NewPostPage /> },
+          { path: "/posts/:id", element: <PostDetailsPage /> },
         ],
       },
       { path: "login", element: <Login /> },
