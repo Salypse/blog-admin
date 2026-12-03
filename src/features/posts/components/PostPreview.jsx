@@ -17,7 +17,10 @@ function PostPreview({ post, setSelectedPost }) {
     timeZone: "America/Chicago",
   }).format(postDate);
 
-  const formattedBody = post.body.length >= 150 ? post.body.slice(0, 150) + "..." : post.body;
+  const parsedHtml = new DOMParser().parseFromString(post.body, "text/html");
+  const plainText = parsedHtml.body.textContent;
+
+  const formattedBody = plainText.length >= 150 ? plainText.slice(0, 150) + "..." : plainText;
 
   const handleSubmit = async (event) => {
     event.preventDefault();
