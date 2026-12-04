@@ -1,4 +1,5 @@
 import DOMPURIFY from "dompurify";
+import PostOptions from "./PostOptions";
 
 export default function PostDetails({ post }) {
   const postDate = new Date(post.createdAt);
@@ -15,6 +16,8 @@ export default function PostDetails({ post }) {
     <>
       <h1>{post.header}</h1>
       {post.subHeader && <p>{post.subHeader}</p>}
+
+      <PostOptions post={post} />
 
       <div dangerouslySetInnerHTML={{ __html: cleanHtmlBody }} />
 

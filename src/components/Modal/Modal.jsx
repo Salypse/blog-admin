@@ -1,11 +1,7 @@
 import { useEffect, useRef } from "react";
 
-export default function Modal({ openBtn, onClose, children }) {
+export default function Modal({ onClose, children }) {
   const dialogRef = useRef(null);
-
-  const openModal = () => {
-    dialogRef.current.showModal();
-  };
 
   const closeModal = () => {
     dialogRef.current.close();
@@ -25,7 +21,6 @@ export default function Modal({ openBtn, onClose, children }) {
 
   return (
     <>
-      {openBtn && <button onClick={() => openModal()}>Open Modal</button>}
       <dialog ref={dialogRef} onClose={onClose} onClick={handleOutsideClick}>
         <button
           onClick={() => {
