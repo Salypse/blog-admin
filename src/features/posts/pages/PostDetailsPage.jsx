@@ -47,7 +47,7 @@ function PostDetailsPage() {
         <ErrorMessage onClick={setPostData} />
       ) : (
         <>
-          <PostDetails post={post} />
+          <PostDetails post={post} setPost={setPost} />
         </>
       )}
     </>

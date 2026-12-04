@@ -7,7 +7,7 @@ import LoadingSpinner from "../../../components/LoadingSpinner/LoadingSpinner";
 import Modal from "../../../components/Modal/Modal";
 import { useNavigate } from "react-router";
 
-export default function PostOptions({ post }) {
+export default function PostOptions({ post, setIsEditing }) {
   const navigate = useNavigate();
 
   const { accessToken, setAccessToken } = useContext(AuthContext);
@@ -58,6 +58,8 @@ export default function PostOptions({ post }) {
           "Not Published"
         )}
       </button>
+
+      <button onClick={() => setIsEditing(true)}>Edit</button>
 
       <button onClick={() => setShowModal(true)}>Delete</button>
 

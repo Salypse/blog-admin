@@ -10,6 +10,10 @@ const router = createBrowserRouter(routes);
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <RouterProvider router={router} />
-    <ToastContainer position="top-center" theme="dark" style={{ fontWeight: "bold" }} />
+    <ToastContainer
+      position="top-center"
+      theme="dark"
+      style={{ fontWeight: "bold", display: "flex", flexDirection: "column", gap: "5px" }}
+    />
   </StrictMode>,
 );
